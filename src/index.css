@@ -1,0 +1,16 @@
+
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0b1425;
+  color: white;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
