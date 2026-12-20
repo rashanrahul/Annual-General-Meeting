@@ -1,5 +1,5 @@
 
-import { CalendarDays, MapPin, ArrowDown, Building2, Menu, X } from 'lucide-react'
+import { CalendarDays, MapPin, ArrowDown, Menu, X } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
@@ -58,6 +58,13 @@ useEffect(() => {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const closeMenuOnEscape = (event) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', closeMenuOnEscape)
+    return () => window.removeEventListener('keydown', closeMenuOnEscape)
+  }, [])
 
   
   return (
@@ -101,13 +108,13 @@ useEffect(() => {
         >
           <div className="w-2 h-2 rounded-full bg-[#d6b875]" />
         </motion.div>
-        <h1 className="font-serif text-6xl md:text-8xl text-[#d6b875] tracking-[0.3em]">
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl text-[#d6b875] tracking-[0.18em] sm:tracking-[0.3em] px-4">
           ARADHANA
         </h1>
-        <div className="flex items-center justify-center gap-4 mt-3">
-          <div className="h-px w-12 bg-[#d6b875]/40" />
-          <p className="text-white/50 text-[10px] tracking-[0.6em]">DIGITAL INVITATION</p>
-          <div className="h-px w-12 bg-[#d6b875]/40" />
+        <div className="flex items-center justify-center gap-3 sm:gap-4 mt-3 px-6">
+          <div className="h-px w-8 sm:w-12 shrink-0 bg-[#d6b875]/40" />
+          <p className="text-white/50 text-[8px] sm:text-[10px] tracking-[0.35em] sm:tracking-[0.6em]">DIGITAL INVITATION</p>
+          <div className="h-px w-8 sm:w-12 shrink-0 bg-[#d6b875]/40" />
         </div>
         <div className="w-64 h-[1px] bg-white/10 mt-12 mx-auto overflow-hidden rounded-full">
           <motion.div
@@ -142,7 +149,7 @@ useEffect(() => {
 
 
       {/* Navigation */}
-      <nav className="relative z-50 flex items-center justify-between px-6 md:px-20 py-5 border-b border-white/5" style={{ background: 'rgba(6,13,26,0.85)', backdropFilter: 'blur(20px)' }}>
+      <nav className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-20 py-3 sm:py-5 border-b border-white/5" style={{ background: 'rgba(6,13,26,0.92)', backdropFilter: 'blur(20px)' }}>
         <a href="#" className="inline-flex min-h-11 flex-col justify-center text-xl md:text-2xl font-serif tracking-[0.2em] text-[#d6b875]">
           ARADHANA
           <span className="block text-[8px] tracking-[0.5em] text-white/40 mt-0.5">DIGITAL INVITATION</span>
@@ -183,9 +190,9 @@ useEffect(() => {
         </div>
         <div className="relative z-10 max-w-5xl mx-auto w-full">
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="inline-flex items-center gap-3 mb-10">
+            <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-10 max-w-full px-2">
               <div className="h-px w-10 bg-[#d4af68]/60" />
-              <p className="text-[#d4af68] text-[10px] tracking-[0.3em] md:tracking-[0.5em]">ARADHANA DIGITAL INVITATION PVT LIMITED</p>
+              <p className="text-[#d4af68] text-[8px] sm:text-[10px] leading-5 tracking-[0.18em] sm:tracking-[0.5em]">ARADHANA DIGITAL INVITATION PVT LIMITED</p>
               <div className="h-px w-10 bg-[#d4af68]/60" />
             </div>
           </motion.div>
@@ -196,7 +203,7 @@ useEffect(() => {
             className="text-white/65 tracking-[0.5em] text-xs mb-6">CORDIALLY INVITES YOU TO
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: 'easeOut', delay: 0.4 }}
-            className="font-serif text-6xl md:text-9xl font-light leading-none tracking-tight text-white"
+            className="hero-title font-serif text-[clamp(3.15rem,16vw,6rem)] md:text-9xl font-light leading-[0.98] tracking-tight text-white"
           >
             ANNUAL
             <span className="block" style={{ WebkitTextStroke: '1px rgba(212,175,104,0.8)', color: 'transparent' }}>GENERAL</span>
@@ -266,7 +273,7 @@ useEffect(() => {
             <p className="text-[#d4af68] tracking-[0.5em] text-[10px] mb-8">A MESSAGE FROM THE ORGANIZATION</p>
           </motion.div>
           <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-serif text-5xl md:text-7xl font-light leading-tight mb-6"
+            className="section-title font-serif text-5xl md:text-7xl font-light leading-tight mb-6"
           >
             A New Chapter of
             <span className="block text-[#d4af68] italic"> Excellence</span>
@@ -307,7 +314,7 @@ useEffect(() => {
         <div className="max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <p className="text-[#d4af68] tracking-[0.5em] text-[10px] mb-6">THE MEETING</p>
-            <h2 className="font-serif text-5xl md:text-7xl font-light mb-4">
+            <h2 className="section-title font-serif text-5xl md:text-7xl font-light mb-4">
               Meeting <span className="text-[#d4af68] italic">Agenda</span>
             </h2>
             <p className="text-white/65 text-sm mb-12 md:mb-16 tracking-wide">Key matters planned for the Annual General Meeting 2026.</p>
@@ -348,7 +355,7 @@ useEffect(() => {
         <div className="relative z-10 max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <p className="text-[#d4af68] tracking-[0.5em] text-[10px] mb-6">THE COUNTDOWN BEGINS</p>
-            <h2 className="font-serif text-5xl md:text-7xl font-light mb-4">
+            <h2 className="section-title font-serif text-5xl md:text-7xl font-light mb-4">
               Until We <span className="text-[#d4af68] italic">Meet</span>
             </h2>
             <p className="text-white/65 text-sm mb-12 md:mb-16">Counting down to our Annual General Meeting 2026.</p>
@@ -380,7 +387,7 @@ useEffect(() => {
         <div className="max-w-6xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <p className="text-[#d4af68] tracking-[0.5em] text-[10px] mb-6">JOIN US</p>
-            <h2 className="font-serif text-5xl md:text-7xl font-light mb-4">
+            <h2 className="section-title font-serif text-5xl md:text-7xl font-light mb-4">
               Event <span className="text-[#d4af68] italic">Location</span>
             </h2>
             <p className="text-white/65 text-sm mb-12 md:mb-16">We look forward to welcoming you.</p>
@@ -434,7 +441,7 @@ useEffect(() => {
   <div className="max-w-2xl mx-auto relative z-10">
     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
       <p className="text-[#d6b875] text-[10px] tracking-[0.5em] mb-6">KINDLY RESPOND</p>
-      <h2 className="font-serif text-5xl md:text-6xl font-light mb-4">
+      <h2 className="section-title font-serif text-5xl md:text-6xl font-light mb-4">
         Confirm Your <span className="text-[#d6b875] italic">Attendance</span>
       </h2>
       <div className="w-24 h-px mx-auto mb-8" style={{ background: 'linear-gradient(90deg, transparent, #d6b875, transparent)' }} />
@@ -529,6 +536,12 @@ useEffect(() => {
       <p>© 2026 Aradhana Digital Invitation PVT Limited. All Rights Reserved.</p>
       <p>Designed with Excellence.</p>
     </div>
+    <a
+      href="tel:+94707937390"
+      className="block mt-6 text-[11px] tracking-[0.2em] text-[#d6b875] hover:text-white transition-colors duration-300"
+    >
+      +94707937390
+    </a>
   </div>
 </footer>
 
